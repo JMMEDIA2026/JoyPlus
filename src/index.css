@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --clay-bg: #edf2fa;
+    --clay-shell: #eef3fb;
+    --clay-recessed: #e3ebf7;
+    --clay-surface: #f7faff;
+    --clay-ink: #1e293b;
+    --clay-muted: #5b6b84;
+  }
+
+  html.dark {
+    --clay-bg: #131926;
+    --clay-shell: #1a2233;
+    --clay-recessed: #121825;
+    --clay-surface: #222c40;
+    --clay-ink: #edf2fa;
+    --clay-muted: #98a8c2;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans KR', 'Noto Sans Lao', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--clay-bg);
+    color: var(--clay-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  body {
+    margin: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(238, 243, 251, 0) 46%),
+      radial-gradient(circle at 92% 90%, rgba(213, 200, 249, 0.46) 0%, rgba(238, 243, 251, 0) 50%),
+      radial-gradient(circle at 80% 14%, rgba(178, 220, 255, 0.36) 0%, rgba(238, 243, 251, 0) 44%),
+      #edf2fa;
+    color: var(--clay-ink);
+  }
+
+  html.dark body {
+    background:
+      radial-gradient(circle at 12% 10%, rgba(62, 92, 160, 0.22) 0%, rgba(19, 25, 38, 0) 48%),
+      radial-gradient(circle at 90% 92%, rgba(114, 78, 178, 0.22) 0%, rgba(19, 25, 38, 0) 52%),
+      radial-gradient(circle at 82% 12%, rgba(44, 128, 186, 0.16) 0%, rgba(19, 25, 38, 0) 45%),
+      #131926;
+    color: var(--clay-ink);
+  }
+
+  html.dark select option {
+    background-color: #1e273a;
+    color: #edf2fa;
+  }
+}
+
+.font-num {
+  font-family: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft outer bento tray shell */
+.clay-tray {
+  background: linear-gradient(145deg, #f8fbff 0%, #e7eef9 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    16px 18px 40px rgba(151, 168, 200, 0.3),
+    -12px -12px 30px rgba(255, 255, 255, 0.94),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+html.dark .clay-tray {
+  background: linear-gradient(145deg, #1f283b 0%, #151c2a 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    18px 20px 44px rgba(4, 7, 15, 0.62),
+    -10px -10px 26px rgba(45, 58, 86, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Recessed inner compartment cavity */
+.clay-cavity {
+  background: linear-gradient(145deg, #e1eaf6 0%, #ebf1fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 5px 5px 12px rgba(156, 173, 204, 0.36),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.9);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+html.dark .clay-cavity {
+  background: linear-gradient(145deg, #101622 0%, #161e2e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 5px 5px 13px rgba(5, 8, 16, 0.7),
+    inset -4px -4px 10px rgba(47, 60, 89, 0.2);
+}
+
+/* Tactile raised matte tile / button */
+.clay-tile {
+  background: linear-gradient(145deg, #ffffff 0%, #edf2fb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    5px 6px 14px rgba(158, 174, 205, 0.3),
+    -4px -4px 10px rgba(255, 255, 255, 0.96);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background 180ms ease, border-color 180ms ease;
+}
+
+.clay-tile:hover {
+  background: linear-gradient(145deg, #ffffff 0%, #f3f7fe 100%);
+  box-shadow:
+    6px 8px 16px rgba(149, 167, 200, 0.36),
+    -4px -4px 12px rgba(255, 255, 255, 1);
+}
+
+.clay-tile:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    inset 3px 3px 7px rgba(158, 174, 205, 0.38),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+}
+
+html.dark .clay-tile {
+  background: linear-gradient(145deg, #253046 0%, #1c2436 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    5px 6px 14px rgba(5, 8, 16, 0.56),
+    -3px -3px 9px rgba(54, 70, 102, 0.2);
+}
+
+html.dark .clay-tile:hover {
+  background: linear-gradient(145deg, #2a3750 0%, #20293d 100%);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    6px 8px 16px rgba(5, 8, 16, 0.62),
+    -3px -3px 10px rgba(62, 79, 115, 0.24);
+}
+
+html.dark .clay-tile:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    inset 3px 3px 7px rgba(6, 10, 19, 0.72),
+    inset -2px -2px 6px rgba(52, 67, 98, 0.22);
+}
+
+/* Active selected currency row inside cavity */
+.clay-row-active {
+  background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+  border: 1.5px solid rgba(105, 145, 255, 0.52);
+  box-shadow:
+    6px 8px 18px rgba(107, 134, 224, 0.19),
+    -4px -4px 12px rgba(255, 255, 255, 0.96);
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+html.dark .clay-row-active {
+  background: linear-gradient(135deg, #283652 0%, #1e2940 100%);
+  border: 1.5px solid rgba(114, 148, 255, 0.56);
+  box-shadow:
+    6px 8px 20px rgba(10, 16, 32, 0.62),
+    0 0 0 1px rgba(114, 148, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Sky-to-Periwinkle-Violet Gradient Accent */
+.clay-gradient-blue {
+  background: linear-gradient(135deg, #52b8ff 0%, #6b7cff 55%, #956eff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 20px rgba(107, 124, 255, 0.34),
+    inset 0 2px 3px rgba(255, 255, 255, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.clay-gradient-blue:hover {
+  filter: brightness(1.04);
+}
+
+.clay-gradient-blue:active {
+  transform: scale(0.97);
+}
+
+html.dark .clay-gradient-blue {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 22px rgba(72, 92, 232, 0.38),
+    inset 0 1px 2px rgba(255, 255, 255, 0.32);
+}
+
+/* Warm Apricot-to-Coral-Pink Gradient Accent */
+.clay-gradient-warm {
+  background: linear-gradient(135deg, #ffbe78 0%, #ff8298 55%, #e475c8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 8px 20px rgba(255, 130, 152, 0.32),
+    inset 0 2px 4px rgba(255, 255, 255, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.clay-gradient-warm:hover {
+  filter: brightness(1.03);
+}
+
+.clay-gradient-warm:active {
+  transform: scale(0.97);
+}
+
+html.dark .clay-gradient-warm {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 8px 22px rgba(235, 102, 146, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.36);
+}
+
+/* Soft tinted operator key */
+.clay-key-op {
+  background: linear-gradient(145deg, #f3f7ff 0%, #e1eaf9 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    4px 5px 11px rgba(154, 171, 204, 0.3),
+    -3px -3px 8px rgba(255, 255, 255, 0.94);
+  color: #4b62b8;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease, background 180ms ease;
+}
+
+.clay-key-op:hover {
+  background: linear-gradient(145deg, #f8fbff 0%, #e7effd 100%);
+}
+
+.clay-key-op:active {
+  transform: scale(0.97);
+  box-shadow:
+    inset 3px 3px 7px rgba(154, 171, 204, 0.38),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+}
+
+html.dark .clay-key-op {
+  background: linear-gradient(145deg, #273452 0%, #1d2740 100%);
+  border: 1px solid rgba(132, 159, 255, 0.16);
+  box-shadow:
+    4px 5px 12px rgba(5, 8, 16, 0.56),
+    -2px -2px 8px rgba(58, 76, 118, 0.22);
+  color: #9cb2ff;
+}
+
+html.dark .clay-key-op:hover {
+  background: linear-gradient(145deg, #2e3e60 0%, #232f4c 100%);
+}
+
+html.dark .clay-key-op:active {
+  box-shadow:
+    inset 3px 3px 7px rgba(6, 10, 19, 0.72),
+    inset -2px -2px 6px rgba(54, 72, 112, 0.2);
+}
+
+/* Tactile cursor caret animation for active input */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+.caret-blink {
+  animation: caretBlink 1.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink {
+    animation: none;
+  }
+  .clay-tile,
+  .clay-gradient-blue,
+  .clay-gradient-warm,
+  .clay-key-op {
+    transition: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
